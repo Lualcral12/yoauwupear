@@ -1,0 +1,188 @@
+:root{
+  --css-loaded: 1;
+
+  --bg1:#ffd1dc;
+  --bg2:#ffe9f1;
+  --txt:#2b2b2b;
+  --pink:#ff4d6d;
+  --yes:#16a34a;
+  --no:#ef4444;
+  --shadow: 0 18px 45px rgba(0,0,0,.18);
+  --radius: 22px;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, var(--bg2), transparent 55%),
+    radial-gradient(circle at 80% 20%, #ffd6e0, transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  overflow:hidden;
+  color:var(--txt);
+  padding:18px;
+}
+
+/* ✅ Aviso fijo (no mueve el layout) */
+.cssWarning{
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: none; /* por default oculto */
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, .92);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.18);
+  backdrop-filter: blur(6px);
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image: radial-gradient(var(--pink) 2px, transparent 2px);
+  background-size: 28px 28px;
+}
+
+.card{
+  width:min(420px,94vw);
+  margin: 0 auto;
+  background: rgba(255,255,255,.92);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+
+.title{
+  text-align:center;
+  font-weight:800;
+  font-size:22px;
+  color:#d81b60;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:12px;
+}
+
+.media{
+  border-radius:16px;
+  overflow:hidden;
+  margin:12px 0;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.media img{
+  width:100%;
+  display:block;
+}
+
+.btnRow{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-top:8px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:12px 18px;
+  font-weight:800;
+  font-size:16px;
+  cursor:pointer;
+  transition:transform .25s, opacity .2s, filter .2s;
+}
+
+button:hover{
+  filter: brightness(1.05);
+}
+
+#yesBtn{
+  background:var(--yes);
+  color:#fff;
+}
+
+#noBtn{
+  background:var(--no);
+  color:#fff;
+  min-width:90px;
+  max-width:240px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.final{
+  text-align:center;
+}
+
+.hint{
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 13px;
+  opacity: .75;
+}
+
+.pdfActions{
+  margin-top: 10px;
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+  align-items:center;
+}
+
+/* Botones de PDF */
+.download-box{
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+
+  background: rgba(255, 77, 109, 0.12);
+  border: 1px solid rgba(255, 77, 109, 0.35);
+  color: #b3124a;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  transition: transform .2s, opacity .2s, box-shadow .2s, background .2s;
+}
+
+.download-box:hover{
+  transform: translateY(-2px);
+  background: rgba(255, 77, 109, 0.16);
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+
+.download-box:active{
+  transform: translateY(0);
+  opacity: .9;
+}
+
+.backBtn{
+  margin-top: 12px;
+  background: #111827;
+  color: #fff;
+}
